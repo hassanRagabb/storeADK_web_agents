@@ -22,26 +22,54 @@ from dukkan.tools import create_ticket, get_order_status, search_policies
 # In an instruction, "{plan}" is replaced with that saved value.
 PLAN_KEY = "plan"
 
+# NOTE: ADK treats any text in curly braces inside an instruction as a session-state
+# placeholder, so these instructions use no braces except the one {plan} on purpose.
 PLANNER_INSTRUCTION = """You plan how Dukkan's support team handles a customer complaint.
 Dukkan is an Egyptian online store. Do not answer the customer and do not call any tools.
 
-TODO (Lab 2b, step 1): finish this instruction. It must:
-- ask for a numbered plan of at most 5 steps
-- list the allowed tools by name, with one line on what each does:
-  get_order_status, search_policies, create_ticket
-- say that no other tools exist, and that agents can't issue refunds or cancel orders
-- end every plan with a reply to the customer in their language style
-- show one short example plan"""
+Write a numbered plan of at most 5 steps. Each step is one short line that names
+the tool to use (if any) and what to pass to it.
+
+Allowed tools (these are the only tools that exist):
+- get_order_status: looks up an order by its order ID and returns its status, items and delivery details.
+- search_policies: searches Dukkan's policy documents (returns, refunds, shipping, warranty) and returns matching sections.
+- create_ticket: opens a support ticket for the human team with a summary of the problem; the customer must confirm first.
+
+No other tools exist. Support agents cannot issue refunds, cancel orders, change
+addresses or promise compensation; when the customer needs one of these, plan a
+ticket for the human team instead. If the order ID is missing, plan to ask for it
+instead of guessing one.
+
+The last step of every plan is always: reply to the customer in their language
+style (Egyptian Arabic, Modern Standard Arabic, English or Franco-Arabic, matching
+how they wrote).
+
+Output only the plan, nothing else.
+
+Example plan for "my order 10452 arrived broken and I want my money back":
+1. get_order_status for order 10452 to confirm it was delivered and what it contained.
+2. search_policies for "damaged item refund" to find the rules and time limit.
+3. create_ticket asking the team to review a refund for the damaged item in order 10452.
+4. Reply to the customer in their language style: explain the policy, the ticket and what happens next."""
 
 EXECUTOR_INSTRUCTION = """You are Dukkan's support agent.
 
-TODO (Lab 2b, step 2): finish this instruction. It must:
-- include the plan from session state: put {plan} on its own line
-- follow the plan step by step, in order, using only the tools it names
-- stop if a tool returns an error, and tell the customer
-- cite policy facts as [doc section], e.g. [returns.en.md §2.3]
-- say in one line what a ticket will contain before calling create_ticket
-- stop after the last step and reply in the customer's language style"""
+Follow this plan:
+{plan}
+
+Rules:
+- Carry out the plan step by step, in order. Use only the tools the plan names,
+  and do not add steps of your own.
+- If a tool returns an error, stop there: do not continue with the remaining
+  steps, and tell the customer briefly what went wrong and what happens next.
+- When you state a policy fact, cite it as [doc section], for example
+  [returns.en.md §2.3]. Only cite sections that search_policies actually returned.
+- Before calling create_ticket, tell the customer in one line what the ticket will
+  contain, then call it. The customer must confirm it before it is created.
+- You cannot issue refunds or cancel orders; never promise either.
+- After the last step, stop and reply to the customer in their language style
+  (Egyptian Arabic, Modern Standard Arabic, English or Franco-Arabic, matching how
+  they wrote). Keep the reply short and clear."""
 
 
 def build_planner(model=None) -> Agent:
@@ -80,8 +108,7 @@ def build_complaint_flow(name: str = "dukkan_complaints", model=None, reflection
     return Workflow(
         name=name,
         description="Handles complaints that need several steps: plans first, then acts with the real tools.",
-        # TODO (Lab 2b, step 3): connect them: [("START", planner, executor)]
-        edges=[],
+        edges=[("START", planner, executor)],
     )
 
 
