@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "label": "run-20261212-2330",
+    "when": "2026-12-12 23:31",
+    "questions_file": "reference_questions.jsonl",
+    "agent": "dukkan_coordinator",
+    "model": "groq/openai/gpt-oss-20b",
+    "judge": "groq/openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "k": 5
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "question": "How long do card refunds take after I send an item back?",
+      "language": "english",
+      "expected_answer": "7 to 10 business days after the returned item is received and checked.",
+      "source": "returns.en.md §6.2",
+      "answerable": true,
+      "retrieved": [
+        "returns.en.md §6.2 (0.91)",
+        "returns.en.md §2.1 (0.88)",
+        "returns.en.md §4 (0.88)",
+        "returns.en.md §2.3 (0.88)",
+        "returns.en.md §5 (0.87)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "After the returned item has been received and inspected, card refunds typically take **7 to 10 business days** to appear on your statement.  \n\n[returns.en.md §6.2]",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent’s answer matches the expected answer and is supported by the policy text.",
+      "citation_ok": true,
+      "cited": [
+        "returns §6.2"
+      ],
+      "failure_layer": ""
+    }
+  ],
+  "summary": {
+    "questions": 1,
+    "errors": 0,
+    "hit_rate_at_5": 100.0,
+    "mrr": 1.0,
+    "correctness": 100.0,
+    "faithfulness": 100.0,
+    "citation_accuracy": 100.0
+  }
+}
