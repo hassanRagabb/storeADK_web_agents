@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "label": "run-20261213-1102",
+    "when": "2026-12-13 11:04",
+    "questions_file": "reference_questions.jsonl",
+    "agent": "dukkan_coordinator",
+    "model": "groq/openai/gpt-oss-20b",
+    "judge": "groq/openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "k": 5
+  },
+  "rows": [
+    {
+      "id": "R01",
+      "question": "How long do card refunds take after I send an item back?",
+      "language": "english",
+      "expected_answer": "7 to 10 business days after the returned item is received and checked.",
+      "source": "returns.en.md §6.2",
+      "answerable": true,
+      "error": "RuntimeError: policy search is unavailable (ResponseHandlingException). Run the ingest step and check Qdrant.",
+      "failure_layer": "error"
+    },
+    {
+      "id": "R02",
+      "question": "الشحن لإسكندرية بكام؟ وفيه شحن مجاني لو الطلب كبير؟",
+      "language": "egyptian",
+      "expected_answer": "45 جنيهًا لكل الطلبات، ولا يوجد شحن مجاني للإسكندرية مهما كانت قيمة الطلب.",
+      "source": "shipping.ar.md §3.2",
+      "answerable": true,
+      "error": "RuntimeError: policy search is unavailable (ResponseHandlingException). Run the ingest step and check Qdrant.",
+      "failure_layer": "error"
+    },
+    {
+      "id": "R03",
+      "question": "ما مدة ضمان الموبايلات؟",
+      "language": "arabic",
+      "expected_answer": "12 شهرًا من تاريخ الاستلام.",
+      "source": "warranty.ar.md §2.1",
+      "answerable": true,
+      "error": "RuntimeError: policy search is unavailable (ResponseHandlingException). Run the ingest step and check Qdrant.",
+      "failure_layer": "error"
+    },
+    {
+      "id": "R04",
+      "question": "I wore my shoes once. Can I still return them?",
+      "language": "english",
+      "expected_answer": "No. Worn clothing and shoes cannot be returned, even if worn once, unless they are defective.",
+      "source": "returns.en.md §2.2",
+      "answerable": true,
+      "error": "RuntimeError: policy search is unavailable (ResponseHandlingException). Run the ingest step and check Qdrant.",
+      "failure_layer": "error"
+    }
+  ],
+  "summary": {
+    "questions": 4,
+    "errors": 4,
+    "hit_rate_at_5": null,
+    "mrr": null,
+    "correctness": null,
+    "faithfulness": null,
+    "citation_accuracy": null
+  }
+}

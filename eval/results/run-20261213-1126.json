@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "label": "run-20261213-1126",
+    "when": "2026-12-13 11:27",
+    "questions_file": "r04_only.jsonl",
+    "agent": "dukkan_coordinator",
+    "model": "groq/openai/gpt-oss-20b",
+    "judge": "groq/openai/gpt-oss-20b",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "k": 5
+  },
+  "rows": [
+    {
+      "id": "R04",
+      "question": "I wore my shoes once. Can I still return them?",
+      "language": "english",
+      "expected_answer": "No. Worn clothing and shoes cannot be returned, even if worn once, unless they are defective.",
+      "source": "returns.en.md §2.2",
+      "answerable": true,
+      "retrieved": [
+        "returns.en.md §2.2 (0.87)",
+        "returns.en.md §2.1 (0.83)",
+        "returns.en.md §4 (0.83)",
+        "returns.en.md §1 (0.83)",
+        "returns.en.md §7 (0.83)"
+      ],
+      "hit": true,
+      "found": 1,
+      "expected": 1,
+      "rr": 1.0,
+      "rank": 1,
+      "answer": "I’m sorry, but worn or used shoes cannot be returned unless they’re defective. This is stated in our policy: [returns.en.md §2.2]. If the shoes are defective, we can start a return for you.",
+      "searched": true,
+      "correct": true,
+      "faithful": true,
+      "judge_reason": "The agent correctly states that worn shoes cannot be returned unless defective, matching the expected answer and policy.",
+      "citation_ok": true,
+      "cited": [
+        "returns §2.2"
+      ],
+      "failure_layer": ""
+    }
+  ],
+  "summary": {
+    "questions": 1,
+    "errors": 0,
+    "hit_rate_at_5": 100.0,
+    "mrr": 1.0,
+    "correctness": 100.0,
+    "faithfulness": 100.0,
+    "citation_accuracy": 100.0
+  }
+}
