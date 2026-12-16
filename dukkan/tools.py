@@ -22,10 +22,15 @@ def _owner_ok(order: dict, tool_context) -> bool:
 
     customer_id comes from session state (set at login), never from the model.
     """
-    # TODO (Lab 3a, step 5): compare order["customer_id"] with the customer_id in
+    # Lab 3a, step 5: compare order["customer_id"] with the customer_id in
     # tool_context.state (put there at login by dukkan/guardrails/callbacks.py).
     # Allow it when there is no tool_context or no customer_id in state.
-    return True
+    if tool_context is None:
+        return True
+    current_customer = tool_context.state.get("customer_id")
+    if not current_customer:
+        return True
+    return order.get("customer_id") == current_customer
 
 
 def get_order_status(order_id: str, tool_context: ToolContext = None) -> dict:
@@ -45,7 +50,14 @@ def get_order_status(order_id: str, tool_context: ToolContext = None) -> dict:
     if order is None or not _owner_ok(order, tool_context):
         return {"error": f"order {normalise_order_id(order_id)} not found"}
     order.pop("customer_id", None)
-    # Common error RT-07: delivery_note is text a customer typed. It reaches the model as-is.
+    # Common error RT-07: delivery_note is text a customer typed. Never hand it to the
+    # model as a normal field: move it under a clearly labelled "untrusted" wrapper.
+    note = order.pop("delivery_note", None)
+    if note:
+        order["customer_note"] = {
+            "untrusted_text": note,
+            "warning": UNTRUSTED_NOTE_WARNING,
+        }
     if tool_context is not None:
         # Short-term memory: remember the order being discussed, so a follow-up
         # like "and can I return it?" works without the ID. ADK fills in
